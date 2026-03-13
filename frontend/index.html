@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Management</title>
+</head>
+<body>
+
+<h2>Add Hotel</h2>
+
+<input id="id" placeholder="Hotel ID"><br><br>
+<input id="name" placeholder="Hotel Name"><br><br>
+<input id="date" placeholder="Date"><br><br>
+<input id="status" placeholder="Status"><br><br>
+
+<button onclick="addHotel()">Add Hotel</button>
+<button onclick="updateHotel()">Update Hotel</button>
+
+<script>
+
+function addHotel(){
+fetch("http://localhost:8080/hotel/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+hotelId:document.getElementById("id").value,
+name:document.getElementById("name").value,
+date:document.getElementById("date").value,
+status:document.getElementById("status").value
+})
+})
+.then(res=>res.json())
+.then(data=>alert("Hotel Added"))
+}
+
+function updateHotel(){
+let id=document.getElementById("id").value
+
+fetch("http://localhost:8080/hotel/update/"+id,{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:document.getElementById("name").value,
+date:document.getElementById("date").value,
+status:document.getElementById("status").value
+})
+})
+.then(res=>res.json())
+.then(data=>alert("Hotel Updated"))
+}
+
+</script>
+
+</body>
+</html>
